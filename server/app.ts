@@ -36,6 +36,7 @@ import scheduledJobsRoutes from './routes/scheduledJobs'
 import alertsRoutes from './routes/alerts'
 import snykScansRoutes from './routes/snykScans'
 import overdueVulnerabilitiesRoutes from './routes/overdueVulnerabilities'
+import developerPortalV2Routes from './routes/developerPortalV2'
 
 import type { Services } from './services'
 
@@ -78,6 +79,7 @@ export default function createApp(services: Services): express.Application {
   app.use('/alerts', alertsRoutes(services))
   app.use('/snyk-scans', snykScansRoutes(services))
   app.use('/overdue-vulnerabilities', overdueVulnerabilitiesRoutes(services))
+  app.use('/developer-portal-v2', developerPortalV2Routes(services))
 
   app.use((req, res, next) => next(createError(404, 'Not found')))
   app.use(errorHandler(process.env.NODE_ENV === 'production'))

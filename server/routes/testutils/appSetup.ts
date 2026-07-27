@@ -21,6 +21,7 @@ import teamHealthRoutes from '../teamHealth'
 import githubTeamsRoutes from '../githubTeams'
 import snykScansRoutes from '../snykScans'
 import overdueVulnerabilitiesRoutes from '../overdueVulnerabilities'
+import developerPortalV2Routes from '../developerPortalV2'
 
 import nunjucksSetup from '../../utils/nunjucksSetup'
 import errorHandler from '../../errorHandler'
@@ -61,6 +62,7 @@ function appSetup(services: Services, production: boolean): Express {
   app.use('/githubTeams', githubTeamsRoutes(services))
   app.use('/snyk-scans', snykScansRoutes(services))
   app.use('/overdue-vulnerabilities', overdueVulnerabilitiesRoutes(services))
+  app.use('/developer-portal-v2', developerPortalV2Routes(services))
 
   app.use((req, res, next) => next(createError(404, 'Not found')))
   app.use(errorHandler(production))
