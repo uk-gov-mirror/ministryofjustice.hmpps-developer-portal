@@ -1,0 +1,23 @@
+{% macro appLandingMasthead(params) %}
+<div class="app-landing-masthead">
+  <div class="app-landing-masthead__container">
+    <h1 class="app-landing-masthead__title">
+      {% if params.caption %}<span class="app-landing-masthead__caption">{{ params.caption }}</span>{% endif %}
+      {{ params.title }}
+    </h1>
+    {% if params.search %}
+      <form class="app-landing-masthead__search" method="get" action="{{ params.search.action }}" role="search">
+        <label class="govuk-visually-hidden" for="app-landing-masthead-search-input">Search</label>
+        <input
+          class="app-landing-masthead__search-input"
+          id="app-landing-masthead-search-input"
+          type="search"
+          name="{{ params.search.inputName | default('q') }}"
+          placeholder="{{ params.search.placeholder | default('') }}"
+        >
+        <button class="app-landing-masthead__search-button" type="submit">Search</button>
+      </form>
+    {% endif %}
+  </div>
+</div>
+{% endmacro %}

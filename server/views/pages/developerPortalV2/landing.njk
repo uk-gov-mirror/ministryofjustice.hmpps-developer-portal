@@ -1,8 +1,10 @@
 {% extends "../../partials/layout.njk" %}
+{% from "components/landing-masthead/macro.njk" import appLandingMasthead %}
 
 {% set pageTitle = applicationName + " - Developer Portal" %}
-{% set mainClasses = "app-container govuk-body" %}
 
-{% block content %}
-  <h1 class="govuk-heading-xl">Developer Portal</h1>
+{% block container %}
+  <main class="govuk-main-wrapper govuk-!-padding-top-0 govuk-body" id="main-content">
+    {{ appLandingMasthead({ title: 'Developer Portal', caption: 'HM Prison & Probation Service' }) }}
+  </main>
 {% endblock %}

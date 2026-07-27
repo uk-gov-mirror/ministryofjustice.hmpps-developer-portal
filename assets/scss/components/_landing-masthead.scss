@@ -1,0 +1,54 @@
+.app-landing-masthead {
+  @include govuk-responsive-padding(6, 'top');
+  @include govuk-responsive-padding(6, 'bottom');
+  background-color: govuk-colour('blue');
+  color: govuk-colour('white');
+
+  &__container {
+    // Re-align the inner content to the page grid, left-aligned.
+    @include govuk-width-container;
+  }
+
+  &__caption {
+    @include govuk-font($size: 24);
+    display: block;
+    margin-bottom: govuk-spacing(1);
+    color: govuk-colour('white');
+  }
+
+  &__title {
+    @include govuk-font($size: 48, $weight: 'bold');
+    margin: 0;
+    color: govuk-colour('white');
+  }
+
+  &__search {
+    @include govuk-responsive-margin(4, 'top');
+    display: flex;
+    max-width: 640px;
+  }
+
+  &__search-input {
+    @include govuk-font(19);
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: govuk-spacing(1) govuk-spacing(2);
+    border: 2px solid govuk-colour('white');
+    background-color: govuk-colour('white');
+    color: govuk-colour('black');
+  }
+
+  &__search-button {
+    @include govuk-font($size: 19, $weight: 'bold');
+    flex: 0 0 auto;
+    padding: govuk-spacing(1) govuk-spacing(3);
+    border: 2px solid govuk-colour('black');
+    background-color: govuk-colour('black');
+    color: govuk-colour('white');
+    cursor: pointer;
+  }
+
+  @media print {
+    display: none;
+  }
+}
