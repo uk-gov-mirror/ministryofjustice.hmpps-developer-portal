@@ -709,3 +709,10 @@
     visibility: visible;
   }
 }
+
+// Floats the narrow column right so the spare grid twelfth becomes a gutter between the columns.
+.app-landing-columns > .govuk-grid-column-one-quarter {
+  @include govuk-media-query($from: desktop) {
+    float: right;
+  }
+}

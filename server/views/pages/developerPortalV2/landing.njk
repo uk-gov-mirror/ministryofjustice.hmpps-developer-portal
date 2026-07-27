@@ -1,10 +1,59 @@
 {% extends "../../partials/layout.njk" %}
 {% from "components/landing-masthead/macro.njk" import appLandingMasthead %}
+{% from "components/action-link-list/macro.njk" import appActionLinkList %}
 
 {% set pageTitle = applicationName + " - Developer Portal" %}
 
 {% block container %}
   <main class="govuk-main-wrapper govuk-!-padding-top-0 govuk-body" id="main-content">
     {{ appLandingMasthead({ title: 'Developer Portal', caption: 'HM Prison & Probation Service' }) }}
+
+    <div class="govuk-width-container govuk-!-padding-top-7">
+      <div class="govuk-grid-row app-landing-columns">
+        <div class="govuk-grid-column-two-thirds">
+          <h2 class="govuk-heading-l">What are you here to do?</h2>
+          <p class="govuk-body">Choose a task to find the right catalogue or operational view.</p>
+          {# TODO: Need href's for all of these #}
+          {{ appActionLinkList({
+            items: [
+              {
+                title: 'Find a team, product or service area',
+                href: '#',
+                description: 'Catalogue of teams, products and service areas'
+              },
+              {
+                title: 'Check service health',
+                href: '#',
+                description: 'Health monitor, alerts and deployment drift'
+              },
+              {
+                title: 'View incidents',
+                href: '#',
+                description: 'Active incidents and their affected dependency graph'
+              },
+              {
+                title: 'Review security and dependencies',
+                href: '#',
+                description: 'Vulnerabilities, scan results and dependency versions'
+              },
+              {
+                title: 'Request something new',
+                href: '#',
+                description: 'Repositories, namespaces and catalogue changes'
+              }
+            ]
+          }) }}
+        </div>
+        <div class="govuk-grid-column-one-quarter">
+          <h2 class="govuk-heading-l">Common tasks</h2>
+          {# TODO: Quick hack until we have href's for all of these #}
+          <ul class="govuk-list govuk-list--spaced">
+            {% for task in ['Search components', 'View active alerts', 'Check component drift', 'Browse teams', 'Request a GitHub repository', 'View namespaces'] %}
+              <li><a class="govuk-link govuk-!-font-weight-bold" href="#">{{ task }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
   </main>
 {% endblock %}

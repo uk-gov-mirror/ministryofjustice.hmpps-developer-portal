@@ -20,6 +20,8 @@ describe('GET /developer-portal-v2', () => {
       .expect('Content-Type', /html/)
       .expect(res => {
         expect(res.text).toContain('Developer Portal')
+        expect(res.text).toContain('What are you here to do?')
+        expect(res.text).toContain('Common tasks')
       })
   })
 })
