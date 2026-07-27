@@ -9,6 +9,7 @@ $govuk-page-width: $moj-page-width;
 
 @import './components/header-bar';
 @import './components/landing-masthead';
+@import './components/action-link-list';
 @import 'assets/scss/local';
 @import 'assets/scss/alerts';
 @import 'assets/scss/teamOverview';

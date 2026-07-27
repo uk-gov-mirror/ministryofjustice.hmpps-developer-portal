@@ -1,0 +1,33 @@
+.app-action-link-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__item {
+    position: relative;
+    padding-block: govuk-spacing(4);
+    padding-right: govuk-spacing(6);
+    border-bottom: 1px solid $govuk-border-colour;
+  }
+
+  &__link {
+    @include govuk-font($size: 24, $weight: 'bold');
+  }
+
+  &__description {
+    @include govuk-font($size: 19);
+    margin-top: govuk-spacing(1);
+    margin-bottom: 0;
+    color: govuk-colour('black');
+  }
+
+  &__chevron {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 16px;
+    height: 16px;
+    transform: translateY(-50%);
+    color: govuk-colour('blue');
+  }
+}
