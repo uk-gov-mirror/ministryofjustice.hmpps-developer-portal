@@ -4,6 +4,11 @@
 
 {% set pageTitle = applicationName + " - Developer Portal" %}
 
+{% block header %}
+  {% set headerClasses = 'moj-header--govuk-rebrand' %}
+  {% include "partials/header.njk" %}
+{% endblock %}
+
 {% block container %}
   <main class="govuk-main-wrapper govuk-!-padding-top-0 govuk-body" id="main-content">
     {{ appLandingMasthead({ title: 'Developer Portal', caption: 'HM Prison & Probation Service' }) }}

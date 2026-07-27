@@ -710,6 +710,13 @@
   }
 }
 
+// Alternative moj-header colouring matching the 2025 GOV.UK rebrand: blue background, white text.
+// The border-bottom matches so the header flows seamlessly into the blue masthead below it.
+.moj-header--govuk-rebrand {
+  background-color: $govuk-brand-colour;
+  border-bottom: none;
+}
+
 // Floats the narrow column right so the spare grid twelfth becomes a gutter between the columns.
 .app-landing-columns > .govuk-grid-column-one-quarter {
   @include govuk-media-query($from: desktop) {

@@ -1,5 +1,5 @@
 {% from "govuk/components/tag/macro.njk" import govukTag %}
-<header class="moj-header" role="banner">
+<header class="moj-header{% if headerClasses %} {{ headerClasses }}{% endif %}" role="banner">
   <div class="moj-header__container">
     <div class="moj-header__logo">
       <svg aria-hidden="true" focusable="false" class="moj-header__logotype-crest" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" height="40" width="40">
