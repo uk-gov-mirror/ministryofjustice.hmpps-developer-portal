@@ -48,7 +48,7 @@ export function createTable({
       return semVerString
     }
 
-    ;[major, minor = '.', patch = '.'] = semVerString.split('.')
+    const [major, minor = '.', patch = '.'] = semVerString.split('.')
 
     return `0000${major}`.slice(-4) + `0000${minor}`.slice(-4) + `0000${patch}`.slice(-4)
   }
