@@ -1,6 +1,6 @@
-if (document.querySelector('#updateServiceArea')) {
+if (document.querySelector('#viewServiceAreaVulnerabilities')) {
   jQuery(async function () {
-    $('#updateServiceArea').on('click', async e => {
+    $('#viewServiceAreaVulnerabilities').on('click', async e => {
       e.preventDefault()
       const serviceAreaSlug = document.getElementById('service-area').value
       window.location = `/overdue-vulnerabilities/${serviceAreaSlug}`
