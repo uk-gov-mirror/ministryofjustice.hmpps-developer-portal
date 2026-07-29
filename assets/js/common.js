@@ -1,6 +1,9 @@
 export function cleanColumnOutput(data) {
   const unsafeOutputPattern = />|<|&|"|\/|'/g
-  return data.replace(unsafeOutputPattern, '')
+  if (data === null || data === undefined) {
+    return ''
+  }
+  return String(data).replace(unsafeOutputPattern, '')
 }
 
 export function formatCsvCell(value) {

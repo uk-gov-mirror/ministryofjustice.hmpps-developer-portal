@@ -29,6 +29,8 @@ const testComponent: Component = {
   github_project_teams_admin: ['test-admin'],
   github_project_branch_protection_restricted_teams: ['hmpps-prison-visits-booking'],
   github_project_visibility: 'public',
+  slack_channel_prod_alerts: 'C01PRODALERTS',
+  slack_channel_nonprod_alerts: 'C01NONPRODALERTS',
   createdAt: '2023-06-07T11:07:00.459Z',
   updatedAt: '2023-10-25T01:25:05.964Z',
   publishedAt: '2023-06-07T11:07:00.444Z',
@@ -260,6 +262,10 @@ describe('/components', () => {
           )
           expect($('[data-test="github-repo"]').text()).toBe(testComponent.github_repo)
           expect($('[data-test="github-visibility"]').text()).toBe(testComponent.github_project_visibility)
+          expect($('[data-test="slack-channel-prod-alerts"]').text()).toBe(testComponent.slack_channel_prod_alerts)
+          expect($('[data-test="slack-channel-nonprod-alerts"]').text()).toBe(
+            testComponent.slack_channel_nonprod_alerts,
+          )
           expect($('[data-test="appinsights-name"]').text()).toBe(testComponent.app_insights_cloud_role_name)
           expect($('[data-test="appinsights-alert-enabled"]').text()).toBe(
             testComponent.app_insights_alerts_enabled.toString(),

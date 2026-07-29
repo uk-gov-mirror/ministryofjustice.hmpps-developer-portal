@@ -205,34 +205,32 @@
         },
         hint: { text: "Please enter a Slack channel ID (preferred) or Slack channel name (without '#')"}
       }) }}
-      <h2>Alert severity</h2>
-      <p>For configuring alert severity labels, please first see <a class="govuk-link--no-visited-state" href="https://user-guide.cloud-platform.service.justice.gov.uk/documentation/monitoring-an-app/how-to-create-alarms.html#creating-your-own-custom-alerts/">this document.</a></p>
       {{ govukInput({
-        id: "nonprod_alerts_severity_label",
-        name: "nonprod_alerts_severity_label",
-        value: submittedForm.nonprod_alerts_severity_label,
-        errorMessage: validationErrors | findError('nonprod_alerts_severity_label'),
+        id: "slack_channel_prod_alerts",
+        name: "slack_channel_prod_alerts",
+        value: submittedForm.slack_channel_prod_alerts,
+        errorMessage: validationErrors | findError('slack_channel_prod_alerts'),
         classes: "govuk-!-width-one-third",
         label: {
-          text: "Non-prod Alertmanager severity label",
+          text: "Slack channel for production alerts",
           classes: "govuk-fieldset__legend--s"
         },
         hint: {
-          text: "The k8s alerts severity label used by prometheus to route alert notifications to slack"
+          text: "Please enter a Slack channel ID (preferred) or Slack channel name (without '#')"
         }
       }) }}
         {{ govukInput({
-        id: "prod_alerts_severity_label",
-        name: "prod_alerts_severity_label",
-        value: submittedForm.prod_alerts_severity_label,
-        errorMessage: validationErrors | findError('prod_alerts_severity_label'),
+        id: "slack_channel_nonprod_alerts",
+        name: "slack_channel_nonprod_alerts",
+        value: submittedForm.slack_channel_nonprod_alerts,
+        errorMessage: validationErrors | findError('slack_channel_nonprod_alerts'),
         classes: "govuk-!-width-one-third govuk-fieldset__legend--s",
         label: {
-          text: "Production Alertmanager severity label",
+          text: "Slack channel for non-production alerts",
           classes: "govuk-fieldset__legend--s"
         },
         hint: {
-          text: "The k8s alerts severity label used by prometheus to route alert notifications to slack"
+          text: "Please enter a Slack channel ID (preferred) or Slack channel name (without '#')"
         }
       }) }}
       <h2>Contact details</h2>

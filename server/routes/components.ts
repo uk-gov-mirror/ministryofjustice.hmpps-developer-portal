@@ -81,6 +81,8 @@ export default function routes({
       githubRestricted: component.github_project_branch_protection_restricted_teams,
       githubRepo: component.github_repo,
       githubVisibility: component.github_project_visibility,
+      slackChannelProdAlerts: component.slack_channel_prod_alerts,
+      slackChannelNonprodAlerts: component.slack_channel_nonprod_alerts,
       appInsightsName: component.app_insights_cloud_role_name,
       appInsightsAlertsEnabled: component.app_insights_cloud_role_name
         ? (component.app_insights_alerts_enabled ?? true)

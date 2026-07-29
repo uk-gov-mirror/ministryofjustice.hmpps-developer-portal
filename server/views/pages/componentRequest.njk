@@ -7,8 +7,8 @@
 
 {% macro githubTeams(teams) %}
   {% for team in teams %}
-   <a href="https://github.com/orgs/ministryofjustice/teams/{{team}}" target="_blank" class="govuk-link--no-visited-state">{{team}}</a>{%if not loop.last%},&nbsp;{% endif %} 
-  {% endfor %} 
+   <a href="https://github.com/orgs/ministryofjustice/teams/{{team}}" target="_blank" class="govuk-link--no-visited-state">{{team}}</a>{%if not loop.last%},&nbsp;{% endif %}
+  {% endfor %}
 {% endmacro %}
 
 {{ breadCrumb(componentRequest.github_repo, [{title: "Component Requests", href: "/component-requests"}]) }}
@@ -90,12 +90,12 @@
           <td>{{ componentRequest.slack_channel_nonprod_release_notify }}</td>
         </tr>
         <tr>
-          <th>Production alert severity label</th>
-          <td>{{ componentRequest.prod_alerts_severity_label }}</td>
+          <th>Slack channel for Production alerts</th>
+          <td>{{ componentRequest.alerts_prod_slack_channel }}</td>
         </tr>
         <tr>
-          <th>Non-Production alert severity label</th>
-          <td>{{ componentRequest.nonprod_alerts_severity_label }}</td>
+          <th>Slack channel for Non-Production alerts</th>
+          <td>{{ componentRequest.alerts_nonprod_slack_channel }}</td>
         </tr>
         <tr>
           <th>Request Status</th>
