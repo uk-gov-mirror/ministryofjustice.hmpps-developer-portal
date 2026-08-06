@@ -1,6 +1,8 @@
 import { Readable } from 'stream'
 import superagent from 'superagent'
 import Agent, { HttpsAgent } from 'agentkeepalive'
+import { HttpProxyAgent } from 'http-proxy-agent'
+import { HttpsProxyAgent } from 'https-proxy-agent'
 
 import logger from '../../logger'
 import sanitiseError from '../sanitisedError'
@@ -30,14 +32,50 @@ interface StreamRequest {
 }
 
 export default class RestClient {
-  agent: Agent
+  agent: Agent | HttpsAgent | HttpProxyAgent<string> | HttpsProxyAgent<string>
 
   constructor(
     private readonly name: string,
     private readonly config: ApiConfig,
     private readonly token: string,
   ) {
+    const getEnvValue = (envVarName?: string): string | undefined => {
+      if (!envVarName) return undefined
+      return process.env[envVarName] || process.env[envVarName.toLowerCase()]
+    }
+
+    const isHttpsTarget = config.url.startsWith('https')
+
+    if (config.useProxy === false) {
+      this.agent = isHttpsTarget ? new HttpsAgent(config.agent) : new Agent(config.agent)
+      logger.info(`Proxy bypass enabled for ${this.name}; using direct connection`)
+      return
+    }
+
+    const scopedHttpsProxy = getEnvValue(config.proxyHttpsEnvVar)
+    const scopedHttpProxy = getEnvValue(config.proxyHttpEnvVar)
+    const globalHttpsProxy = process.env.HTTPS_PROXY || process.env.https_proxy
+    const globalHttpProxy = process.env.HTTP_PROXY || process.env.http_proxy
+
+    const hasScopedProxyConfig = Boolean(scopedHttpsProxy || scopedHttpProxy)
+
+    const effectiveHttpsProxy = hasScopedProxyConfig
+      ? scopedHttpsProxy || scopedHttpProxy
+      : globalHttpsProxy || globalHttpProxy
+    const effectiveHttpProxy = hasScopedProxyConfig
+      ? scopedHttpProxy || scopedHttpsProxy
+      : globalHttpProxy || globalHttpsProxy
+
+    const proxyUrl = isHttpsTarget ? effectiveHttpsProxy : effectiveHttpProxy
+
+    if (proxyUrl) {
+      this.agent = config.url.startsWith('https') ? new HttpsProxyAgent(proxyUrl) : new HttpProxyAgent(proxyUrl)
+      logger.info(`Using proxy for ${this.name} via ${proxyUrl}`)
+      return
+    }
+
     this.agent = config.url.startsWith('https') ? new HttpsAgent(config.agent) : new Agent(config.agent)
+    logger.info(`Proxy not configured for ${this.name}; using direct connection`)
   }
 
   private apiUrl() {
@@ -48,8 +86,27 @@ export default class RestClient {
     return this.config.timeout
   }
 
+  private requestDiagnostics(path: string, query = '') {
+    return {
+      targetUrl: `${this.apiUrl()}${path}`,
+      query,
+      timeoutResponseMs: this.timeoutConfig().response,
+      timeoutDeadlineMs: this.timeoutConfig().deadline,
+      proxyBypassed: this.config.useProxy === false,
+      proxyConfigured: Boolean(
+        process.env.HTTPS_PROXY || process.env.HTTP_PROXY || process.env.https_proxy || process.env.http_proxy,
+      ),
+      apiScopedProxyConfigured: Boolean(
+        (this.config.proxyHttpsEnvVar &&
+          (process.env[this.config.proxyHttpsEnvVar] || process.env[this.config.proxyHttpsEnvVar.toLowerCase()])) ||
+        (this.config.proxyHttpEnvVar &&
+          (process.env[this.config.proxyHttpEnvVar] || process.env[this.config.proxyHttpEnvVar.toLowerCase()])),
+      ),
+    }
+  }
+
   async get<T>({ path = null, query = '', headers = {}, responseType = '', raw = false }: GetRequest): Promise<T> {
-    logger.info(`Get calling ${this.name}: ${path} ${query}`)
+    logger.info(this.requestDiagnostics(path, query), `Get calling ${this.name}`)
     try {
       const result = await superagent
         .get(`${this.apiUrl()}${path}`)
@@ -79,7 +136,7 @@ export default class RestClient {
     data = {},
     raw = false,
   }: PostRequest = {}): Promise<T> {
-    logger.info(`Post calling ${this.name}: ${path}`)
+    logger.info(this.requestDiagnostics(path), `Post calling ${this.name}`)
     try {
       const result = await superagent
         .post(`${this.apiUrl()}${path}`)
@@ -103,7 +160,7 @@ export default class RestClient {
   }
 
   async stream({ path = null, headers = {} }: StreamRequest = {}): Promise<unknown> {
-    logger.info(`Stream calling ${this.name}: ${path}`)
+    logger.info(this.requestDiagnostics(path), `Stream calling ${this.name}`)
     return new Promise((resolve, reject) => {
       superagent
         .get(`${this.apiUrl()}${path}`)

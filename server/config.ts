@@ -27,6 +27,9 @@ export interface ApiConfig {
     deadline: number
   }
   agent: AgentConfig
+  useProxy?: boolean
+  proxyHttpEnvVar?: string
+  proxyHttpsEnvVar?: string
 }
 
 export default {
@@ -68,6 +71,9 @@ export default {
       healthPath: '/-/healthy',
       retries: 1,
       agent: new AgentConfig(Number(get('ALERTMANAGER_TIMEOUT_RESPONSE', 1000))),
+      useProxy: false,
+      proxyHttpEnvVar: 'ALERTMANAGER_HTTP_PROXY',
+      proxyHttpsEnvVar: 'ALERTMANAGER_HTTPS_PROXY',
     },
   },
   domain: get('INGRESS_URL', 'http://localhost:3000', requiredInProduction),
