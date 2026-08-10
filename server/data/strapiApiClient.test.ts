@@ -585,8 +585,8 @@ describe('strapiApiClient', () => {
     describe('getSnykScan', () => {
       it('should return a single snyk scan by name and environment name', async () => {
         const snykScan = {
-          data: { documentId: 'documentid1', name: 'test-scan', environment_name: 'production' },
-        } as SingleResponse<Strapi.SnykScan>
+          data: [{ documentId: 'documentid1', name: 'test-scan', environment_name: 'production' }],
+        } as ListResponse<Strapi.SnykScan>
         const snykScanResponse = {
           documentId: 'documentid1',
           name: 'test-scan',
@@ -601,8 +601,8 @@ describe('strapiApiClient', () => {
 
       it('should URL-encode name and environment name', async () => {
         const snykScan = {
-          data: { documentId: 'documentid2', name: 'test scan', environment_name: 'pre production' },
-        } as SingleResponse<Strapi.SnykScan>
+          data: [{ documentId: 'documentid2', name: 'test scan', environment_name: 'pre production' }],
+        } as ListResponse<Strapi.SnykScan>
         const snykScanResponse = {
           documentId: 'documentid2',
           name: 'test scan',
@@ -613,6 +613,36 @@ describe('strapiApiClient', () => {
           .reply(200, snykScan)
         const output = await strapiApiClient.getSnykScan({ name: 'test scan', environmentName: 'pre production' })
         expect(output).toEqual(snykScanResponse)
+      })
+
+      it('should return the latest successful scan when multiple records match name and environment', async () => {
+        const snykScan = {
+          data: [
+            {
+              documentId: 'old-scan',
+              name: 'test-scan',
+              environment_name: 'production',
+              scan_status: 'Succeeded',
+              snyk_scan_timestamp: '2026-08-07T21:25:30.000Z',
+              build_image_tag: '2026-05-28.496.b6375d4',
+            },
+            {
+              documentId: 'new-scan',
+              name: 'test-scan',
+              environment_name: 'production',
+              scan_status: 'Succeeded',
+              snyk_scan_timestamp: '2026-08-10T07:27:29.000Z',
+              build_image_tag: '2026-08-10.861.5ba0bc9',
+            },
+          ],
+        } as ListResponse<Strapi.SnykScan>
+
+        fakeStrapiApi
+          .get('/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production')
+          .reply(200, snykScan)
+
+        const output = await strapiApiClient.getSnykScan({ name: 'test-scan', environmentName: 'production' })
+        expect(output).toEqual(expect.objectContaining({ documentId: 'new-scan' }))
       })
     })
   })
