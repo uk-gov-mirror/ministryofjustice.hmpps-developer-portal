@@ -383,19 +383,20 @@ export default class StrapiApiClient {
   async getSnykScan({ name, environmentName }: { name: string; environmentName: string }): Promise<SnykScan> {
     const encodedName = encodeURIComponent(name)
     const encodedEnvironmentName = encodeURIComponent(environmentName)
-    const response = await this.restClient.get<ListResponse<Strapi.SnykScan>>({
-      path: '/v1/snyk-scans',
-      query: `filters[name][$eq]=${encodedName}&filters[environment_name][$eq]=${encodedEnvironmentName}`,
-    })
+    const filters = `filters[name][$eq]=${encodedName}&filters[environment_name][$eq]=${encodedEnvironmentName}`
+    const scans = await this.retrieveAllPages((paginationParams: string) =>
+      this.restClient.get<ListResponse<Strapi.SnykScan>>({
+        path: '/v1/snyk-scans',
+        query: `${filters}&${paginationParams}`,
+      }),
+    )
 
     const scanTimestamp = (scan: SnykScan) =>
       Date.parse(scan.snyk_scan_timestamp || scan.updatedAt || scan.createdAt || '') || 0
 
-    const candidates = response.data || []
-    const successfulScans = candidates.filter(scan => scan.scan_status === 'Succeeded')
-    const scansToSort = successfulScans.length > 0 ? successfulScans : candidates
+    const candidates = scans || []
 
-    return [...scansToSort].sort((a, b) => scanTimestamp(b) - scanTimestamp(a))[0]
+    return [...candidates].sort((a, b) => scanTimestamp(b) - scanTimestamp(a))[0]
   }
 
   async getSnykVulnerabilities(): Promise<SnykVulnerability[]> {
