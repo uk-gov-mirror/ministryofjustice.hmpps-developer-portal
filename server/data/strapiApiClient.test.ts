@@ -585,9 +585,8 @@ describe('strapiApiClient', () => {
     describe('getSnykScan', () => {
       it('should return a single snyk scan by name and environment name', async () => {
         const snykScan = {
-          data: [{ documentId: 'documentid1', name: 'test-scan', environment_name: 'production' }],
-          meta: { pagination: { page: 1, pageSize: 500, total: 1, pageCount: 1 } },
-        } as ListResponse<Strapi.SnykScan>
+          data: { documentId: 'documentid1', name: 'test-scan', environment_name: 'production' },
+        } as SingleResponse<Strapi.SnykScan>
         const snykScanResponse = {
           documentId: 'documentid1',
           name: 'test-scan',
@@ -595,7 +594,7 @@ describe('strapiApiClient', () => {
         } as SnykScan
         fakeStrapiApi
           .get(
-            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&pagination[pageSize]=500&pagination[page]=1',
+            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&sort[0]=snyk_scan_timestamp:desc&sort[1]=updatedAt:desc&sort[2]=createdAt:desc&pagination[page]=1&pagination[pageSize]=1',
           )
           .reply(200, snykScan)
         const output = await strapiApiClient.getSnykScan({ name: 'test-scan', environmentName: 'production' })
@@ -604,9 +603,8 @@ describe('strapiApiClient', () => {
 
       it('should URL-encode name and environment name', async () => {
         const snykScan = {
-          data: [{ documentId: 'documentid2', name: 'test scan', environment_name: 'pre production' }],
-          meta: { pagination: { page: 1, pageSize: 500, total: 1, pageCount: 1 } },
-        } as ListResponse<Strapi.SnykScan>
+          data: { documentId: 'documentid2', name: 'test scan', environment_name: 'pre production' },
+        } as SingleResponse<Strapi.SnykScan>
         const snykScanResponse = {
           documentId: 'documentid2',
           name: 'test scan',
@@ -614,28 +612,15 @@ describe('strapiApiClient', () => {
         } as SnykScan
         fakeStrapiApi
           .get(
-            '/snyk-scans?filters[name][$eq]=test%20scan&filters[environment_name][$eq]=pre%20production&pagination[pageSize]=500&pagination[page]=1',
+            '/snyk-scans?filters[name][$eq]=test%20scan&filters[environment_name][$eq]=pre%20production&sort[0]=snyk_scan_timestamp:desc&sort[1]=updatedAt:desc&sort[2]=createdAt:desc&pagination[page]=1&pagination[pageSize]=1',
           )
           .reply(200, snykScan)
         const output = await strapiApiClient.getSnykScan({ name: 'test scan', environmentName: 'pre production' })
         expect(output).toEqual(snykScanResponse)
       })
 
-      it('should return the latest successful scan when multiple records match name and environment', async () => {
-        const page1 = {
-          data: [
-            {
-              documentId: 'old-scan',
-              name: 'test-scan',
-              environment_name: 'production',
-              scan_status: 'Succeeded',
-              snyk_scan_timestamp: '2026-08-07T21:25:30.000Z',
-              build_image_tag: '2026-05-28.496.b6375d4',
-            },
-          ],
-          meta: { pagination: { page: 1, pageSize: 1, total: 2, pageCount: 2 } },
-        } as ListResponse<Strapi.SnykScan>
-        const page2 = {
+      it('should request the newest scan first using sort and page size one', async () => {
+        const snykScan = {
           data: [
             {
               documentId: 'new-scan',
@@ -646,18 +631,14 @@ describe('strapiApiClient', () => {
               build_image_tag: '2026-08-10.861.5ba0bc9',
             },
           ],
-          meta: { pagination: { page: 2, pageSize: 1, total: 2, pageCount: 2 } },
+          meta: { pagination: { page: 1, pageSize: 1, total: 2, pageCount: 2 } },
         } as ListResponse<Strapi.SnykScan>
 
         fakeStrapiApi
           .get(
-            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&pagination[pageSize]=500&pagination[page]=1',
+            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&sort[0]=snyk_scan_timestamp:desc&sort[1]=updatedAt:desc&sort[2]=createdAt:desc&pagination[page]=1&pagination[pageSize]=1',
           )
-          .reply(200, page1)
-          .get(
-            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&pagination[pageSize]=500&pagination[page]=2',
-          )
-          .reply(200, page2)
+          .reply(200, snykScan)
 
         const output = await strapiApiClient.getSnykScan({ name: 'test-scan', environmentName: 'production' })
         expect(output).toEqual(expect.objectContaining({ documentId: 'new-scan' }))
@@ -666,14 +647,6 @@ describe('strapiApiClient', () => {
       it('should return the latest scan even when the latest status is not succeeded', async () => {
         const snykScan = {
           data: [
-            {
-              documentId: 'older-success',
-              name: 'test-scan',
-              environment_name: 'production',
-              scan_status: 'Succeeded',
-              snyk_scan_timestamp: '2026-08-09T07:27:29.000Z',
-              build_image_tag: '2026-08-09.860.aaaaaaa',
-            },
             {
               documentId: 'newer-failed',
               name: 'test-scan',
@@ -688,7 +661,7 @@ describe('strapiApiClient', () => {
 
         fakeStrapiApi
           .get(
-            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&pagination[pageSize]=500&pagination[page]=1',
+            '/snyk-scans?filters[name][$eq]=test-scan&filters[environment_name][$eq]=production&sort[0]=snyk_scan_timestamp:desc&sort[1]=updatedAt:desc&sort[2]=createdAt:desc&pagination[page]=1&pagination[pageSize]=1',
           )
           .reply(200, snykScan)
 

@@ -6,9 +6,7 @@ test.describe('Snyk scan detail page', () => {
     await resetStubs()
   })
 
-  test('shows the latest successful scan when multiple scan records match component and environment', async ({
-    request,
-  }) => {
+  test('shows the latest scan when multiple scan records match component and environment', async ({ request }) => {
     await stubFor({
       priority: 1,
       request: {
@@ -17,6 +15,11 @@ test.describe('Snyk scan detail page', () => {
         queryParameters: {
           'filters[name][$eq]': { equalTo: 'hmpps-example-service' },
           'filters[environment_name][$eq]': { equalTo: 'prod' },
+          'sort[0]': { equalTo: 'snyk_scan_timestamp:desc' },
+          'sort[1]': { equalTo: 'updatedAt:desc' },
+          'sort[2]': { equalTo: 'createdAt:desc' },
+          'pagination[page]': { equalTo: '1' },
+          'pagination[pageSize]': { equalTo: '1' },
         },
       },
       response: {
@@ -24,17 +27,6 @@ test.describe('Snyk scan detail page', () => {
         headers: { 'Content-Type': 'application/json;charset=UTF-8' },
         jsonBody: {
           data: [
-            {
-              id: 101,
-              documentId: 'old-scan',
-              name: 'hmpps-example-service',
-              environment_name: 'prod',
-              scan_status: 'Succeeded',
-              build_image_tag: '2026-05-28.496.b6375d4',
-              image_id: 'ghcr.io/ministryofjustice/hmpps-example-service:2026-05-28.496.b6375d4',
-              snyk_scan_timestamp: '2026-08-07T21:25:30.000Z',
-              critical_fixable: 1,
-            },
             {
               id: 102,
               documentId: 'new-scan',
@@ -50,8 +42,8 @@ test.describe('Snyk scan detail page', () => {
           meta: {
             pagination: {
               page: 1,
-              pageSize: 2,
-              pageCount: 1,
+              pageSize: 1,
+              pageCount: 2,
               total: 2,
             },
           },

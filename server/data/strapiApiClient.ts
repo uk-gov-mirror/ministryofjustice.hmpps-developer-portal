@@ -383,20 +383,17 @@ export default class StrapiApiClient {
   async getSnykScan({ name, environmentName }: { name: string; environmentName: string }): Promise<SnykScan> {
     const encodedName = encodeURIComponent(name)
     const encodedEnvironmentName = encodeURIComponent(environmentName)
-    const filters = `filters[name][$eq]=${encodedName}&filters[environment_name][$eq]=${encodedEnvironmentName}`
-    const scans = await this.retrieveAllPages((paginationParams: string) =>
-      this.restClient.get<ListResponse<Strapi.SnykScan>>({
+    const query =
+      `filters[name][$eq]=${encodedName}&filters[environment_name][$eq]=${encodedEnvironmentName}` +
+      '&sort[0]=snyk_scan_timestamp:desc&sort[1]=updatedAt:desc&sort[2]=createdAt:desc' +
+      '&pagination[page]=1&pagination[pageSize]=1'
+
+    return this.restClient
+      .get<SingleResponse<Strapi.SnykScan>>({
         path: '/v1/snyk-scans',
-        query: `${filters}&${paginationParams}`,
-      }),
-    )
-
-    const scanTimestamp = (scan: SnykScan) =>
-      Date.parse(scan.snyk_scan_timestamp || scan.updatedAt || scan.createdAt || '') || 0
-
-    const candidates = scans || []
-
-    return [...candidates].sort((a, b) => scanTimestamp(b) - scanTimestamp(a))[0]
+        query,
+      })
+      .then(unwrapSingleResponse)
   }
 
   async getSnykVulnerabilities(): Promise<SnykVulnerability[]> {
