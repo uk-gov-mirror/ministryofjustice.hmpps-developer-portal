@@ -53,14 +53,12 @@ const testComponentRequest: GithubRepoRequest[] = [
     github_project_teams_write: ['hmpps-developers'],
     github_projects_teams_admin: ['hmpps-admijn'],
     github_project_branch_protection_restricted_teams: ['hmpps-example-team'],
-    prod_alerts_severity_label: 'hmpps-severity-prod',
-    nonprod_alerts_severity_label: 'hmpps-severity-nonprod',
+    alerts_prod_slack_channel: 'C07PRODALERTS',
+    alerts_nonprod_slack_channel: 'C07NONPRODALERTS',
     createdAt: '2025-10-14T12:11:12.820Z',
     updatedAt: '2025-10-14T12:24:14.784Z',
     publishedAt: '2025-10-14T12:24:14.793Z',
     slack_channel_prod_release_notify: 'C59LHEYAB9DI',
-    alerts_nonprod_slack_channel: '',
-    alerts_prod_slack_channel: '',
     slack_channel_nonprod_release_notify: 'C09L7PMQB9A',
     slack_channel_security_scans_notify: 'C08LL8N1Y6GE',
     requester_name: 'Alan Brown',
@@ -187,13 +185,13 @@ describe('/component-requests', () => {
           expect($('.componentData td').filter((i, el) => $(el).text().includes('C09L7PMQB9A')).length).toBeGreaterThan(
             0,
           )
-          // Production alert severity label
+          // Production alerts channel
           expect(
-            $('.componentData td').filter((i, el) => $(el).text().includes('hmpps-severity-prod')).length,
+            $('.componentData td').filter((i, el) => $(el).text().includes('C07PRODALERTS')).length,
           ).toBeGreaterThan(0)
-          // Non-Production alert severity label
+          // Non-Production alerts channel
           expect(
-            $('.componentData td').filter((i, el) => $(el).text().includes('hmpps-severity-nonprod')).length,
+            $('.componentData td').filter((i, el) => $(el).text().includes('C07NONPRODALERTS')).length,
           ).toBeGreaterThan(0)
           // Request Status
           expect($('.componentData td').filter((i, el) => $(el).text().includes('Completed')).length).toBeGreaterThan(0)
@@ -228,8 +226,8 @@ describe('/component-requests', () => {
       github_project_teams_write: ['hmpps-devs'],
       github_projects_teams_admin: ['hmpps-admins'],
       github_project_branch_protection_restricted_teams: ['example-team'],
-      prod_alerts_severity_label: 'hmpps-severity-prod',
-      nonprod_alerts_severity_label: 'hmpps-severity-nonprod',
+      slack_channel_prod_alerts: 'C07PRODALERTS',
+      slack_channel_nonprod_alerts: 'C07NONPRODALERTS',
       slack_channel_prod_release_notify: 'C1234567890',
       slack_channel_security_scans_notify: 'C0987654321',
       slack_channel_nonprod_release_notify: 'C1122334455',
@@ -265,8 +263,8 @@ describe('/component-requests', () => {
         slack_channel_prod_release_notify: '#prod-channel',
         slack_channel_nonprod_release_notify: '#nonprod-channel',
         slack_channel_security_scans_notify: '#security-channel',
-        prod_alerts_severity_label: 'high ',
-        nonprod_alerts_severity_label: 'low',
+        slack_channel_prod_alerts: '#prod-alerts',
+        slack_channel_nonprod_alerts: '#nonprod-alerts',
         github_project_teams_write: 'team-a, team-b ',
         github_projects_teams_admin: 'admin-team',
         github_project_branch_protection_restricted_teams: 'restricted-team',
@@ -286,8 +284,8 @@ describe('/component-requests', () => {
           slack_channel_prod_release_notify: 'prod-channel',
           slack_channel_nonprod_release_notify: 'nonprod-channel',
           slack_channel_security_scans_notify: 'security-channel',
-          prod_alerts_severity_label: 'high',
-          nonprod_alerts_severity_label: 'low',
+          alerts_prod_slack_channel: 'prod-alerts',
+          alerts_nonprod_slack_channel: 'nonprod-alerts',
           github_project_teams_write: ['team-a', 'team-b'],
           github_projects_teams_admin: ['admin-team'],
           github_project_branch_protection_restricted_teams: ['restricted-team'],

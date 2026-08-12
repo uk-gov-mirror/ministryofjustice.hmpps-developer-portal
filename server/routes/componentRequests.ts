@@ -135,18 +135,18 @@ export default function routes({ componentNameService, serviceCatalogueService, 
           href: '#slack_channel_security_scans_notify',
         })
       }
-      if (!body.prod_alerts_severity_label) {
+      if (!body.slack_channel_prod_alerts) {
         validationErrors.push({
-          field: 'prod_alerts_severity_label',
-          message: 'Enter Production Alerts Severity Label',
-          href: '#prod_alerts_severity_label',
+          field: 'slack_channel_prod_alerts',
+          message: 'Please enter a slack channel for production alerts',
+          href: '#slack_channel_prod_alerts',
         })
       }
-      if (!body.nonprod_alerts_severity_label) {
+      if (!body.slack_channel_nonprod_alerts) {
         validationErrors.push({
-          field: 'nonprod_alerts_severity_label',
-          message: 'Enter Non-Production Alerts Severity Label',
-          href: '#nonprod_alerts_severity_label',
+          field: 'slack_channel_nonprod_alerts',
+          message: 'Please enter a slack channel for non-production alerts',
+          href: '#slack_channel_nonprod_alerts',
         })
       }
       if (!body.github_project_visibility) {
@@ -340,8 +340,8 @@ export const buildFormData = (formData: Record<string, unknown>): GithubRepoRequ
       slack_channel_security_scans_notify: sanitiseString(
         formData.slack_channel_security_scans_notify?.toString().replace('#', ''),
       ),
-      prod_alerts_severity_label: sanitiseString(formData.prod_alerts_severity_label?.toString()),
-      nonprod_alerts_severity_label: sanitiseString(formData.nonprod_alerts_severity_label?.toString()),
+      alerts_prod_slack_channel: sanitiseString(formData.slack_channel_prod_alerts?.toString().replace('#', '')),
+      alerts_nonprod_slack_channel: sanitiseString(formData.slack_channel_nonprod_alerts?.toString().replace('#', '')),
       ...(formData.github_project_teams_write
         ? {
             github_project_teams_write: convertTeamsStringToArray(

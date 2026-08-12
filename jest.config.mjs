@@ -5,6 +5,10 @@ export default {
   collectCoverageFrom: ['server/**/*.{ts,js,jsx,mjs}'],
   testMatch: ['<rootDir>/(server|job)/**/?(*.)(cy|test).{ts,js,jsx,mjs}'],
   testEnvironment: 'node',
+  moduleNameMapper: {
+    '^http-proxy-agent$': '<rootDir>/server/testutils/httpProxyAgent.mock.ts',
+    '^https-proxy-agent$': '<rootDir>/server/testutils/httpsProxyAgent.mock.ts',
+  },
   reporters: [
     'default',
     [

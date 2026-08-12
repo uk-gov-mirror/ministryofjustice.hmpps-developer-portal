@@ -1,9 +1,8 @@
 import { createTable, cleanColumnOutput } from './common.js'
 
-if (document.querySelector('#dependenciesTable')) {
-  const { dependencyName: dataDependencyName, dependencyType: dataDependencyType } =
-    document.querySelector('#dependenciesTable').dataset
-
+// The dependency selects are always rendered, but the table only appears once a dependency is chosen,
+// so the dropdown wiring has to be guarded separately from the table setup.
+if (document.querySelector('#dependencyType')) {
   jQuery(function () {
     $('#selectDependency').on('click', async e => {
       e.preventDefault()
@@ -17,62 +16,6 @@ if (document.querySelector('#dependenciesTable')) {
       if (type && name) {
         window.location.href = `/dependencies/${encodeURIComponent(type)}/${encodeURIComponent(name)}`
       }
-    })
-
-    const columns = [
-      {
-        data: 'componentName',
-        className: 'td-nowrap',
-        createdCell: function (td, _cellData, rowData) {
-          $(td).html(
-            `<a href="/components/${cleanColumnOutput(rowData.componentName)}">${cleanColumnOutput(
-              rowData.componentName,
-            )}</a>`,
-          )
-        },
-      },
-      {
-        data: 'dependencyVersion',
-        type: 'semver',
-        className: 'td-nowrap',
-        createdCell: function (td, _cellData, rowData) {
-          const version = rowData.dependencyVersion || ''
-          const hash = typeof rowData.dependencyHash === 'string' ? rowData.dependencyHash.trim() : ''
-
-          $(td).text(version)
-
-          if (hash) {
-            $(td).attr('title', hash)
-            $(td).attr('aria-label', `${version}. Full commit hash ${hash}`)
-          } else {
-            $(td).removeAttr('title')
-            $(td).removeAttr('aria-label')
-          }
-        },
-      },
-      {
-        data: 'location',
-        className: 'td-nowrap',
-        createdCell: function (td, _cellData, rowData) {
-          const url = rowData.location
-          try {
-            const parsedUrl = new URL(url)
-            const pathSegments = parsedUrl.pathname.split('/')
-            const croppedText = pathSegments.slice(-2).join('/')
-            $(td).html(`<a href="${url}" target="_blank">${croppedText}</a>`)
-          } catch (e) {
-            $(td).text('')
-          }
-        },
-      },
-    ]
-
-    createTable({
-      id: 'dependenciesTable',
-      ajaxUrl: `/dependencies/data/${dataDependencyType}/${dataDependencyName.replace(/\//g, '~')}`,
-      orderColumn: 1,
-      orderType: 'asc',
-      columns,
     })
   })
 
@@ -127,6 +70,69 @@ if (document.querySelector('#dependenciesTable')) {
       if (type && name) {
         window.location.href = `/dependencies/${encodeURIComponent(type)}/${encodeURIComponent(name)}`
       }
+    })
+  })
+}
+
+if (document.querySelector('#dependenciesTable')) {
+  const { dependencyName: dataDependencyName, dependencyType: dataDependencyType } =
+    document.querySelector('#dependenciesTable').dataset
+
+  jQuery(function () {
+    const columns = [
+      {
+        data: 'componentName',
+        className: 'td-nowrap',
+        createdCell: function (td, _cellData, rowData) {
+          $(td).html(
+            `<a href="/components/${cleanColumnOutput(rowData.componentName)}">${cleanColumnOutput(
+              rowData.componentName,
+            )}</a>`,
+          )
+        },
+      },
+      {
+        data: 'dependencyVersion',
+        type: 'semver',
+        className: 'td-nowrap',
+        createdCell: function (td, _cellData, rowData) {
+          const version = rowData.dependencyVersion || ''
+          const hash = typeof rowData.dependencyHash === 'string' ? rowData.dependencyHash.trim() : ''
+
+          $(td).text(version)
+
+          if (hash) {
+            $(td).attr('title', hash)
+            $(td).attr('aria-label', `${version}. Full commit hash ${hash}`)
+          } else {
+            $(td).removeAttr('title')
+            $(td).removeAttr('aria-label')
+          }
+        },
+      },
+      {
+        data: 'location',
+        className: 'td-nowrap',
+        createdCell: function (td, _cellData, rowData) {
+          const url = rowData.location
+          try {
+            const parsedUrl = new URL(url)
+            const pathSegments = parsedUrl.pathname.split('/')
+            const croppedText = pathSegments.slice(-2).join('/')
+            $(td).html(`<a href="${url}" target="_blank">${croppedText}</a>`)
+          } catch (e) {
+            $(td).text('')
+          }
+        },
+      },
+    ]
+
+    createTable({
+      id: 'dependenciesTable',
+      ajaxUrl: `/dependencies/data/${dataDependencyType}/${dataDependencyName.replace(/\//g, '~')}`,
+      orderColumn: 1,
+      orderType: 'asc',
+      columns,
     })
   })
 }

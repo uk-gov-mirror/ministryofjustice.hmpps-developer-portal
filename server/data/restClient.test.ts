@@ -10,9 +10,88 @@ const restClient = new RestClient(
 
 describe('RestClient Tests', () => {
   afterEach(() => {
+    delete process.env.HTTPS_PROXY
+    delete process.env.HTTP_PROXY
+    delete process.env.https_proxy
+    delete process.env.http_proxy
+    delete process.env.NO_PROXY
+    delete process.env.no_proxy
     jest.resetAllMocks()
     nock.abortPendingRequests()
     nock.cleanAll()
+  })
+
+  describe('Proxy configuration', () => {
+    it('should use HttpsProxyAgent when HTTPS_PROXY is set for https target', () => {
+      process.env.HTTPS_PROXY = 'http://proxy.example.test:3128'
+
+      const client = new RestClient(
+        'Proxy test API',
+        { url: 'https://example.test', timeout: { response: 5000, deadline: 10000 }, agent: new AgentConfig(8000) },
+        'test-token-123',
+      )
+
+      expect((client.agent as { constructor: { name: string } }).constructor.name).toBe('HttpsProxyAgent')
+    })
+
+    it('should use HttpProxyAgent when HTTP_PROXY is set for http target', () => {
+      process.env.HTTP_PROXY = 'http://proxy.example.test:3128'
+
+      const client = new RestClient(
+        'Proxy test API',
+        { url: 'http://example.test', timeout: { response: 5000, deadline: 10000 }, agent: new AgentConfig(8000) },
+        'test-token-123',
+      )
+
+      expect((client.agent as { constructor: { name: string } }).constructor.name).toBe('HttpProxyAgent')
+    })
+
+    it('should use direct connection when no proxy env vars are set', () => {
+      const client = new RestClient(
+        'Proxy test API',
+        {
+          url: 'https://example.test',
+          timeout: { response: 5000, deadline: 10000 },
+          agent: new AgentConfig(8000),
+        },
+        'test-token-123',
+      )
+
+      expect((client.agent as { constructor: { name: string } }).constructor.name).toBe('HttpsAgent')
+    })
+
+    it('should use lowercase proxy env vars', () => {
+      process.env.https_proxy = 'http://proxy.example.test:3128'
+
+      const client = new RestClient(
+        'Proxy test API',
+        {
+          url: 'https://example.test',
+          timeout: { response: 5000, deadline: 10000 },
+          agent: new AgentConfig(8000),
+        },
+        'test-token-123',
+      )
+
+      expect((client.agent as { constructor: { name: string } }).constructor.name).toBe('HttpsProxyAgent')
+    })
+
+    it('should bypass proxy when useProxy is false even if proxy env vars are set', () => {
+      process.env.HTTPS_PROXY = 'http://proxy.example.test:3128'
+
+      const client = new RestClient(
+        'Alertmanager API',
+        {
+          url: 'http://monitoring-alerts-service.cloud-platform-monitoring-alerts:8080/alertmanager',
+          timeout: { response: 5000, deadline: 10000 },
+          agent: new AgentConfig(8000),
+          useProxy: false,
+        },
+        'test-token-123',
+      )
+
+      expect((client.agent as { constructor: { name: string } }).constructor.name).toBe('Agent')
+    })
   })
 
   describe('GET', () => {

@@ -238,12 +238,12 @@ function drawVersionChart(stream) {
     if (arg.length > 0) {
       tableChart.setSelection(arg)
     }
-    selected = tableChart.getSelection()
+    const selected = tableChart.getSelection()
     console.log(selected)
     if (selected.length > 0) {
       const selectedItem = selected[0]
       const version = dataVersionTable.getValue(selectedItem.row, 0)
-      result = dataVersionTimeline.getFilteredRows([{ column: 1, value: version }])
+      const result = dataVersionTimeline.getFilteredRows([{ column: 1, value: version }])
       google.visualization.events.trigger(versionChart, 'select', [{ row: result[0], column: null }])
     } else {
       $(`#versionOutputSelected`).html(`<p>&#128295 Click the timeline above to display build details.</p>`)
@@ -254,7 +254,7 @@ function drawVersionChart(stream) {
     if (arg) {
       versionChart.setSelection(arg)
     }
-    selected = versionChart.getSelection()
+    const selected = versionChart.getSelection()
     if (selected[0].row != null) {
       const selectedItem = selected[0]
       const version = dataVersionTimeline.getValue(selectedItem.row, 1)
@@ -310,7 +310,7 @@ function drawVersionChart(stream) {
         ${versionOutputSelectedHTML}
         `)
 
-      result = dataVersionTable.getFilteredRows([{ column: 0, value: version }])
+      const result = dataVersionTable.getFilteredRows([{ column: 0, value: version }])
       tableChart.setSelection([{ row: result[0], column: null }])
     } else {
       $(`#versionOutputSelected`).html(`<p>&#128295 Click the timeline above to display build details.</p>`)

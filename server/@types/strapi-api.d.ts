@@ -2311,7 +2311,9 @@ export interface components {
           /** Format: date-time */
           publishedAt?: string
           security_settings?: unknown
+          slack_channel_nonprod_alerts?: string
           slack_channel_nonprod_release_notify?: string
+          slack_channel_prod_alerts?: string
           slack_channel_prod_release_notify?: string
           slack_channel_security_scans_notify?: string
           snyk_ignore?: string
@@ -2484,7 +2486,9 @@ export interface components {
       /** Format: date-time */
       publishedAt?: string
       security_settings?: unknown
+      slack_channel_nonprod_alerts?: string
       slack_channel_nonprod_release_notify?: string
+      slack_channel_prod_alerts?: string
       slack_channel_prod_release_notify?: string
       slack_channel_security_scans_notify?: string
       snyk_ignore?: string
@@ -2557,7 +2561,9 @@ export interface components {
         /** @example string or id */
         product?: number | string
         security_settings?: unknown
+        slack_channel_nonprod_alerts?: string
         slack_channel_nonprod_release_notify?: string
+        slack_channel_prod_alerts?: string
         slack_channel_prod_release_notify?: string
         slack_channel_security_scans_notify?: string
         snyk_ignore?: string
@@ -3339,7 +3345,9 @@ export interface components {
         /** Format: date-time */
         publishedAt?: string
         security_settings?: unknown
+        slack_channel_nonprod_alerts?: string
         slack_channel_nonprod_release_notify?: string
+        slack_channel_prod_alerts?: string
         slack_channel_prod_release_notify?: string
         slack_channel_security_scans_notify?: string
         snyk_ignore?: string
@@ -3931,7 +3939,9 @@ export interface components {
         /** Format: date-time */
         publishedAt?: string
         security_settings?: unknown
+        slack_channel_nonprod_alerts?: string
         slack_channel_nonprod_release_notify?: string
+        slack_channel_prod_alerts?: string
         slack_channel_prod_release_notify?: string
         slack_channel_security_scans_notify?: string
         snyk_ignore?: string
@@ -4295,7 +4305,9 @@ export interface components {
         requester_email?: string
         requester_name?: string
         requester_team?: string
+        slack_channel_nonprod_alerts?: string
         slack_channel_nonprod_release_notify?: string
+        slack_channel_prod_alerts?: string
         slack_channel_prod_release_notify?: string
         slack_channel_security_scans_notify?: string
         /** Format: date-time */
@@ -4319,7 +4331,9 @@ export interface components {
       requester_email?: string
       requester_name?: string
       requester_team?: string
+      slack_channel_nonprod_alerts?: string
       slack_channel_nonprod_release_notify?: string
+      slack_channel_prod_alerts?: string
       slack_channel_prod_release_notify?: string
       slack_channel_security_scans_notify?: string
       /** Format: date-time */
@@ -4366,7 +4380,9 @@ export interface components {
         requester_email?: string
         requester_name?: string
         requester_team?: string
+        slack_channel_nonprod_alerts?: string
         slack_channel_nonprod_release_notify?: string
+        slack_channel_prod_alerts?: string
         slack_channel_prod_release_notify?: string
         slack_channel_security_scans_notify?: string
       }
@@ -5089,7 +5105,9 @@ export interface components {
           /** Format: date-time */
           publishedAt?: string
           security_settings?: unknown
+          slack_channel_nonprod_alerts?: string
           slack_channel_nonprod_release_notify?: string
+          slack_channel_prod_alerts?: string
           slack_channel_prod_release_notify?: string
           slack_channel_security_scans_notify?: string
           snyk_ignore?: string
@@ -5696,7 +5714,9 @@ export interface components {
           /** Format: date-time */
           publishedAt?: string
           security_settings?: unknown
+          slack_channel_nonprod_alerts?: string
           slack_channel_nonprod_release_notify?: string
+          slack_channel_prod_alerts?: string
           slack_channel_prod_release_notify?: string
           slack_channel_security_scans_notify?: string
           snyk_ignore?: string
@@ -6777,7 +6797,9 @@ export interface components {
           /** Format: date-time */
           publishedAt?: string
           security_settings?: unknown
+          slack_channel_nonprod_alerts?: string
           slack_channel_nonprod_release_notify?: string
+          slack_channel_prod_alerts?: string
           slack_channel_prod_release_notify?: string
           slack_channel_security_scans_notify?: string
           snyk_ignore?: string
@@ -7907,7 +7929,9 @@ export interface components {
           /** Format: date-time */
           publishedAt?: string
           security_settings?: unknown
+          slack_channel_nonprod_alerts?: string
           slack_channel_nonprod_release_notify?: string
+          slack_channel_prod_alerts?: string
           slack_channel_prod_release_notify?: string
           slack_channel_security_scans_notify?: string
           snyk_ignore?: string
@@ -8509,7 +8533,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -8871,7 +8895,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -9233,7 +9257,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -9595,7 +9619,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -9957,7 +9981,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -10319,7 +10343,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -10681,7 +10705,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -11043,7 +11067,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -11405,7 +11429,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -11767,7 +11791,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -12129,7 +12153,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -12491,7 +12515,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -12853,7 +12877,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -13215,7 +13239,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }
@@ -13577,7 +13601,7 @@ export interface operations {
         /** @description Return page/pageSize (default: true) */
         'pagination[withCount]'?: boolean
         /** @description Relations to return */
-        populate?: string
+        populate?: string | string[]
         /** @description Sort by attributes ascending (asc) or descending (desc) */
         sort?: string
       }

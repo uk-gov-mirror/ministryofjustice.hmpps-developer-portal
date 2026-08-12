@@ -1,6 +1,9 @@
 export function cleanColumnOutput(data) {
   const unsafeOutputPattern = />|<|&|"|\/|'/g
-  return data.replace(unsafeOutputPattern, '')
+  if (data === null || data === undefined) {
+    return ''
+  }
+  return String(data).replace(unsafeOutputPattern, '')
 }
 
 export function formatCsvCell(value) {
@@ -48,7 +51,7 @@ export function createTable({
       return semVerString
     }
 
-    ;[major, minor = '.', patch = '.'] = semVerString.split('.')
+    const [major, minor = '.', patch = '.'] = semVerString.split('.')
 
     return `0000${major}`.slice(-4) + `0000${minor}`.slice(-4) + `0000${patch}`.slice(-4)
   }

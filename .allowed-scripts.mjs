@@ -3,7 +3,7 @@ import { configureAllowedScripts } from '@ministryofjustice/hmpps-npm-script-all
 export default configureAllowedScripts({
   allowlist: {
     // Needed by esbuild for watching files during development
-    'node_modules/@parcel/watcher@2.5.6': 'ALLOW',
+    'node_modules/@parcel/watcher@2.6.0': 'ALLOW',
     // Needed by esbuild for installing platform-specific binaries
     'node_modules/esbuild@0.28.1': 'ALLOW',
     // Provides native integration, supporting ability to write dtrace probes for bunya

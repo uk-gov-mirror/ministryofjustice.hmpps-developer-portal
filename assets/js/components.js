@@ -73,38 +73,17 @@ if (document.querySelector('#componentsTable')) {
         },
       },
       {
-        data: null,
-        render: function (data, type, rowData, meta) {
-          const prodEnvironments = (rowData?.envs || []).filter(env => env.name === 'prod')
-
-          if (prodEnvironments.length === 0) {
-            const displayVal = 'N/A'
-            const filterVal = displayVal
-            const sortVal = 'zzzzz'
-            if (type === 'display') return displayVal
-            if (type === 'filter') return filterVal
-            return sortVal
-          }
-
-          const displayList = prodEnvironments.map(env =>
-            env.alerts_slack_channel === null ? 'N/A' : env.alerts_slack_channel,
-          )
-          const filterList = prodEnvironments.map(env => env.alerts_slack_channel || 'N/A')
-          const sortList = prodEnvironments
-            .map(env => {
-              const channel = env.alerts_slack_channel
-              return channel === null ? 'zzzz' : channel.toLowerCase().replace(/[^a-z0-9]/g, '')
-            })
-            .sort()
-
-          switch (type) {
-            case 'display':
-              return displayList.join(', ')
-            case 'filter':
-              return filterList.join(' ')
-            default:
-              return sortList.join(' ')
-          }
+        data: 'slack_channel_prod_alerts',
+        visible: false,
+        createdCell: function (td, _cellData, rowData) {
+          $(td).html(`${cleanColumnOutput(rowData.slack_channel_prod_alerts) || 'N/A'}`)
+        },
+      },
+      {
+        data: 'slack_channel_nonprod_alerts',
+        visible: false,
+        createdCell: function (td, _cellData, rowData) {
+          $(td).html(`${cleanColumnOutput(rowData.slack_channel_nonprod_alerts) || 'N/A'}`)
         },
       },
       {
@@ -112,7 +91,10 @@ if (document.querySelector('#componentsTable')) {
         createdCell: function (td, _cellData, rowData) {
           const adminTeams = renderGithubTeams(rowData.github_project_teams_admin, 'No Teams with Admin Access')
           const writeTeams = renderGithubTeams(rowData.github_project_teams_write, 'No Teams with Write Access')
-          const maintainTeams = renderGithubTeams(rowData.github_project_teams_maintain, 'No Teams with Maintain Access')
+          const maintainTeams = renderGithubTeams(
+            rowData.github_project_teams_maintain,
+            'No Teams with Maintain Access',
+          )
           const detailsContent = `<details class="govuk-details">
             <summary class="govuk-details__summary">
               <span class="govuk-details__summary-text">Links</span>
