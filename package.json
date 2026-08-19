@@ -82,7 +82,7 @@
     "@types/jest": "^30.0.0",
     "@types/node": "^24.13.3",
     "@types/nunjucks": "^3.2.6",
-    "@types/pako": "^2.0.4",
+    "@types/pako": "^3.0.0",
     "@types/superagent": "^8.1.11",
     "@types/supertest": "^7.2.1",
     "audit-ci": "^7.1.0",
