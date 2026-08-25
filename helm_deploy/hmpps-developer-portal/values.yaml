@@ -27,7 +27,7 @@ generic-service:
   env:
     NODE_ENV: 'production'
     REDIS_TLS_ENABLED: 'true'
-    ALERTMANAGER_URL: "http://monitoring-alerts-service.cloud-platform-monitoring-alerts:8080/alertmanager"
+    ALERTMANAGER_URL: "http://monitoring-alerts-service.cloud-platform-monitoring-alerts.svc.cluster.local:8080/alertmanager"
     SLACK_WORKSPACE_ID: "T02DYEB3A"
 
   # Pre-existing kubernetes secrets to load as environment variables in the deployment.
@@ -40,6 +40,7 @@ generic-service:
       APPLICATIONINSIGHTS_CONNECTION_STRING: 'APPLICATIONINSIGHTS_CONNECTION_STRING'
       SESSION_SECRET: 'SESSION_SECRET'
       SERVICE_CATALOGUE_TOKEN: 'SERVICE_CATALOGUE_TOKEN'
+      NODE_USE_ENV_PROXY: "1"
 
   allowlist:
     groups:
