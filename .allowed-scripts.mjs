@@ -5,7 +5,7 @@ export default configureAllowedScripts({
     // Needed by esbuild for watching files during development
     'node_modules/@parcel/watcher@2.6.0': 'ALLOW',
     // Needed by esbuild for installing platform-specific binaries
-    'node_modules/esbuild@0.28.1': 'ALLOW',
+    'node_modules/esbuild@0.28.2': 'ALLOW',
     // Provides native integration, supporting ability to write dtrace probes for bunya
     'node_modules/dtrace-provider@^0.8.8': 'FORBID',
     // Needed by jest for running tests in watch mode
