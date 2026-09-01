@@ -15,7 +15,8 @@ RUN test -n "$BUILD_NUMBER" || (echo "BUILD_NUMBER not set" && false)
 RUN test -n "$GIT_REF" || (echo "GIT_REF not set" && false)
 RUN test -n "$GIT_BRANCH" || (echo "GIT_BRANCH not set" && false)
 
-COPY package*.json .allowed-scripts.mjs .npmrc ./
+RUN npm install -g npm@12.0.2
+COPY package*.json .npmrc ./
 RUN CYPRESS_INSTALL_BINARY=0 npm run setup --no-audit
 ENV NODE_ENV='production'
 
