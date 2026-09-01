@@ -14,7 +14,7 @@
     "prepare": "hmpps-precommit-hooks-prepare",
     "rebuild": "npm run clean && npm i && npm run build",
     "security_audit": "npx audit-ci --config audit-ci.json",
-    "setup": "npm ci && hmpps-npm-script-run-allowlist",
+    "setup": "npm ci",
     "start-feature:dev": "node esbuild/esbuild --watch --env feature.env",
     "start-feature": "export $(cat feature.env) && node $NODE_DEBUG_OPTION dist/server.js | bunyan -o short",
     "start:dev": "node esbuild/esbuild --watch",
@@ -25,7 +25,7 @@
   },
   "engines": {
     "node": "^24",
-    "npm": "^11"
+    "npm": "^12"
   },
   "dependencies": {
     "@ministryofjustice/frontend": "^10.0.1",
@@ -68,7 +68,6 @@
     "@axe-core/playwright": "4.13.0",
     "@jgoz/esbuild-plugin-typecheck": "^4.0.4",
     "@ministryofjustice/eslint-config-hmpps": "^1.0.3",
-    "@ministryofjustice/hmpps-npm-script-allowlist": "0.0.6",
     "@ministryofjustice/hmpps-precommit-hooks": "^3.0.2",
     "@playwright/test": "1.62.1",
     "@tsconfig/node24": "^24.0.5",
@@ -112,5 +111,13 @@
       "diff": "^8.0.4",
       "serialize-javascript": "^7.0.7"
     }
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "dtrace-provider@0.8.8": false,
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true,
+    "fsevents@2.3.2": true,
+    "unrs-resolver@1.12.2": true
   }
 }
